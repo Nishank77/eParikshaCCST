@@ -1,0 +1,26 @@
+stages:
+  - test
+
+
+code-analysis:
+  stage: test
+  tags:
+    - sonar-scan
+  script:
+    - echo "---------- CODE REVIEW ----------"
+    - sonar-scanner -Dsonar.projectKey=ePariksha -Dsonar.projectName='ePariksha' -Dsonar.java.binaries='./build/classes' -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.token=$SONAR_TOKEN
+  only:
+    - main
+
+code-analysis-private:
+  stage: test
+  tags:
+    - sonar-scan
+  script:
+    - echo "---------- Private CODE REVIEW ----------"
+    # - sonar-scanner -Dsonar.projectKey=ePariksha-Dhanashree -Dsonar.projectName='ePariksha Dhanashree' -Dsonar.java.binaries='./build/classes' -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.token=$SONAR_TOKEN_Dhanashree
+    - sonar-scanner -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.token=$SONAR_TOKEN_Palak
+  only:
+    - Palak
+
+
